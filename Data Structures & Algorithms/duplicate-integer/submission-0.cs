@@ -1,14 +1,15 @@
 public class Solution {
     public bool hasDuplicate(int[] nums) {
-        Dictionary<int, int> foundNums = new();
-        foreach(int i in nums)
-        {
-            if (foundNums.ContainsKey(i))
-            {
-                return true;            
-            }
+        if (nums.Length <= 1)
+            return false;
 
-            foundNums.Add(i, 1);
+        HashSet<int> foundNums = new HashSet<int>();
+        foreach (int i in nums)
+        {
+            if (foundNums.Contains(i))
+                return true;
+
+            foundNums.Add(i);
         }
 
         return false;
